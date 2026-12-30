@@ -1,56 +1,67 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A Little New Year Wish For You</title><link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy New Year 2027 | A Wish Made For You</title>
+<meta name="description" content="Open a personalised Happy New Year 2027 greeting with fireworks, a live countdown and a wish to share.">
+<meta name="theme-color" content="#050a1c">
+<meta property="og:title" content="Happy New Year 2027">
+<meta property="og:description" content="A New Year wish, made for you.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎆</text></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
-<body>
-<div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<header><a class="brand" href="/">✦ A LITTLE MAGIC ✦</a><span class="top-note">A wish made just for you</span></header>
-<main>
-<section class="login-screen" id="loginScreen">
-  <div class="intro"><div class="mini-stars">✧ ✦ ✧</div><p class="eyebrow">A NEW CHAPTER IS WAITING</p>
-    <h1>Step into<br><em>the New Year</em></h1>
-    <p class="sub">Before the wishes, the sparkle and the celebrations… this little card has your name on it.</p>
-  </div>
-  <div class="login-card">
-    <div class="seal">✦</div><p class="eyebrow">YOUR INVITATION</p><h2>Come on in</h2>
-    <p class="form-note">Sign in or create your card below.</p>
-    <div class="tabs"><button class="tab active" data-mode="login">Log in</button><button class="tab" data-mode="register">Create account</button></div>
-    <form id="authForm">
-      <label class="full-name hidden">Full name<input name="fullName" autocomplete="name" maxlength="80" placeholder="Your lovely name"></label>
-      <label>Username<input name="username" autocomplete="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+" required placeholder="Choose a username"></label>
-      <label>Password<input name="password" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters"></label>
-      <button class="primary" id="authSubmit">Open my card <span>↗</span></button>
-    </form><p id="authMessage" class="message" aria-live="polite"></p>
-    <p class="privacy">Your sign-in is used only for this celebration website.</p>
-  </div>
+<body class="locked">
+<canvas id="sky" aria-hidden="true"></canvas>
+<div id="balloons" aria-hidden="true"></div>
+
+<section id="welcome" aria-labelledby="hello">
+  <h1 id="hello">Happy New Year <span>2027</span></h1>
+  <p>Someone saved a little sky of fireworks for you.</p>
+  <button id="enter" class="primary">Enter Celebration</button>
 </section>
 
-<section class="greeting hidden" id="greeting">
-  <div class="card-glow"></div>
-  <div class="card-content">
-    <p class="eyebrow">A LITTLE NOTE FROM THE HEART</p>
-    <div class="ornament">✧　✦　✧</div>
-    <p class="advance">A wish just for <span id="recipient">you</span></p>
-    <h1>Happy New Year<br><em>in Advance!</em></h1>
-    <div class="gold-line"></div>
-    <p class="wish">As this year gently makes way for a brand-new beginning, I hope the year ahead brings you more happiness than you imagined, more reasons to smile than you can count, and beautiful moments that stay in your heart forever. May every sunrise bring fresh hope, every challenge teach you something meaningful, and every little step take you closer to the dreams you have been holding onto. I wish you good health, peace of mind, genuine friendships, unexpected blessings, and the courage to try the things you once thought were impossible. May your hard work turn into proud achievements, your worries become lighter, and your days be filled with laughter, love, and warmth. Leave behind what made you doubt yourself, carry forward the lessons that made you stronger, and walk into the new year knowing that wonderful things are still waiting for you. Here’s to fresh starts, big dreams, tiny victories, unforgettable memories, and a year that feels truly yours. You deserve a beautiful one. Happy New Year in advance!</p>
-    <p class="signature">With warmest wishes <span>♥</span></p>
-    <div class="card-actions"><button class="primary" id="celebrate">Make it sparkle ✨</button><button class="outline" id="logout">Log out</button></div>
-  </div>
-  <div class="balloon balloon-one"></div><div class="balloon balloon-two"></div><div class="balloon balloon-three"></div>
-  <div class="balloon balloon-four"></div><div class="balloon balloon-five"></div>
-</section>
+<main id="main" inert>
+  <header>
+    <h2 id="headline" tabindex="-1">Counting down to 2027</h2>
+    <div id="countdown" role="timer" aria-label="Time left until 1 January 2027">
+      <div><b id="d">0</b><span>Days</span></div>
+      <div><b id="h">00</b><span>Hours</span></div>
+      <div><b id="m">00</b><span>Minutes</span></div>
+      <div><b id="s">00</b><span>Seconds</span></div>
+    </div>
+  </header>
 
-<section class="admin">
-  <details><summary>Website owner · Session monitor</summary>
-    <p class="admin-copy">Admin-only session overview. This shows short session fingerprints, never full session credentials.</p>
-    <form id="adminForm"><label>Admin password<input name="password" type="password" required placeholder="Admin password"></label><button class="outline">Open monitor</button></form>
-    <p id="adminMessage" class="message"></p><div id="sessionArea" class="hidden"><button id="refresh" class="outline">Refresh sessions</button><div id="sessionList"></div></div>
-  </details>
-</section>
+  <section class="glass">
+    <h2>Make your wish card</h2>
+    <form id="form" novalidate>
+      <label for="name">Your name</label>
+      <input id="name" maxlength="40" autocomplete="name" placeholder="Enter your name">
+      <button class="primary">Generate My Greeting</button>
+    </form>
+    <p id="error" role="alert"></p>
+  </section>
+
+  <article id="card" class="glass" hidden>
+    <h2 id="title" tabindex="-1"></h2>
+    <p id="message">As this year gently makes way for a brand-new beginning, I hope the year ahead brings you more happiness than you imagined, more reasons to smile than you can count, and beautiful moments that stay in your heart forever. May every sunrise bring fresh hope, every challenge teach you something meaningful, and every little step take you closer to the dreams you have been holding onto. I wish you good health, peace of mind, genuine friendships, unexpected blessings, and the courage to try the things you once thought were impossible. May your hard work turn into proud achievements, your worries become lighter, and your days be filled with laughter, love, and warmth. Leave behind what made you doubt yourself, carry forward the lessons that made you stronger, and walk into the new year knowing that wonderful things are still waiting for you. Here's to fresh starts, big dreams, tiny victories, unforgettable memories, and a year that feels truly yours. You deserve a beautiful one. Happy New Year 2027!</p>
+    <div class="row">
+      <button id="copy">Copy Greeting</button>
+      <button id="share">Share on WhatsApp</button>
+    </div>
+  </article>
+
+  <div class="row">
+    <button id="sparkle">Make It Sparkle</button>
+    <button id="fire">Launch Fireworks</button>
+    <button id="music" aria-pressed="false">Music: Off</button>
+    <button id="restart">Restart Celebration</button>
+  </div>
 </main>
-<footer>Made with hope, sparkle & a little New Year magic <span>✦</span></footer>
-<script src="app.js"></script>
-</body></html>
+<p id="toast" role="status"></p>
+<noscript><p>Please turn on JavaScript to open this greeting.</p></noscript>
+<script src="script.js"></script>
+</body>
+</html>
