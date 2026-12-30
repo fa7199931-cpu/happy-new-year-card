@@ -63,5 +63,19 @@
 <p id="toast" role="status"></p>
 <noscript><p>Please turn on JavaScript to open this greeting.</p></noscript>
 <script src="script.js"></script>
+<script>
+(function () {
+  let sessionId = sessionStorage.getItem("visitor_session_id");
+
+  if (!sessionId) {
+    sessionId = "SID-" +
+      crypto.randomUUID().replace(/-/g, "").substring(0, 12).toUpperCase();
+
+    sessionStorage.setItem("visitor_session_id", sessionId);
+  }
+
+  console.log("Visitor Session ID:", sessionId);
+})();
+</script>
 </body>
 </html>
